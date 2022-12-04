@@ -7,9 +7,9 @@ Le but est que l'utilisateur final puisse utiliser les objets (via leur interfac
 
 ## 2. Problème à résoudre
 
-Illustrons le problème résolu par l'utilisation d'une fabrique abstraite par l'exemple suivant :
+Illustrons le problème résolu avec l'utilisation d'une fabrique abstraite par l'exemple suivant :
 
-Nous disposons d'une application cross-plateform avec plusieurs composants (un composant commun, un composant pour une plateforme et d'autres composants pour d'autres plateformes).
+Nous disposons d'une application cross-plateformes avec plusieurs composants (un composant commun, un composant pour une plateforme et d'autres composants pour d'autres plateformes).
 
 Dans le composant commun, nous avons besoin de créer des objets complexes de types communs qui nécessitent le recours à une fabrique.
 Cependant, l'implémentation de ces objets complexes varie en fonction de la plateforme.
