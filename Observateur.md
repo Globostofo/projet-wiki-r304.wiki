@@ -133,7 +133,7 @@ On a créé un objet sujet observable et un observateur qu'on a ajouté dans la 
 La valeur de l'observateur est directement mise à jour à l'initialisation et mise à jour à chaque modification de la valeur de l'objet sujet.
 On peut également supprimer l'observateur, sa valeur n'est donc plus mise à jour dans ce cas.
 
-> Note : les classes "java.util.Observable" et "java.util.Observer" sont dépréciées depuis Java 9. Nous les avons briefement reimplementées dans le meme package que les classes Subject et SubjectObserver, les sources sont disponible dans la partie git.
+**Note :** les classes `java.util.Observable` et `java.util.Observer` sont dépréciées depuis Java 9. Nous les avons brièvement réimplémentées dans le même package que les classes Subject et SubjectObserver, les sources sont disponibles dans la partie code/le dépôt Git en lui-même.
 
 ## 4. Sources
 
@@ -143,14 +143,14 @@ https://olivierlemoigne.com/posts/design-pattern-observer-java/
 Mathieu G. (2007, 8 Mai). _Design pattern Observateur en Java : positionnement via un GPS_. design-pattern.fr.
 https://design-patterns.fr/observateur-en-java
 
-Azalius. _Et le design pattern Observer ? - Design Pattern Observer_. coding-game.com.
+Azalius _Et le design pattern Observer ? - Design Pattern Observer_. coding-game.com.
 https://www.codingame.com/playgrounds/10426/design-pattern-observer/et-le-design-pattern-observer
 
-Lorèloi. (2021, 16 Novembre). _Observateur (patron de conception)_. wikipedia.org. 
+Lorèloi (2021, 16 Novembre). _Observateur (patron de conception)_. wikipedia.org. 
 https://fr.wikipedia.org/wiki/Observateur_(patron_de_conception)
 
-Yael. (2018, 12 Octobre). _Observateur_. wiki.labaixbidouille.com.
+Yael (2018, 12 Octobre). _Observateur_. wiki.labaixbidouille.com.
 http://wiki.labaixbidouille.com/index.php?title=Observateur&oldid=1708
 
-Pankaj. (2022, 3 Août). _Observer Design Pattern in Java_. digitalocean.com.
+Pankaj (2022, 3 Août). _Observer Design Pattern in Java_. digitalocean.com.
 https://www.digitalocean.com/community/tutorials/observer-design-pattern-in-java
