@@ -1,5 +1,3 @@
-# Observateurs
-
 ## 1. Définition
 
 Le design pattern observer consiste à définir des relations entre des objets de tel sorte que si un objet vient à être modifié ou de manière plus globale si l'objet change d'état, tous ceux qui observent cet objet soient notifiés de ce changement et appliquent de leur côté un traitement. On appelle l'objet dont on est intéressé par l'état le "Sujet" de l'observation, et les objets qui observent les "Observateurs".
@@ -46,7 +44,7 @@ Lorsque l'on change la valeur, les observateurs peuvent le savoir, puis sont not
 #### B. Créer les observauteurs
 
 ```java
-package fr.wikiproject.Obervable;
+package fr.wikiproject.Observable;
 
 
 public class SubjectObserver implements Observer {
@@ -72,7 +70,7 @@ Lorsque l'on utilise la fonction `this.notifyObservers();`, on appelle implicite
 #### C. Mise en pratique dans un programme `Main`
 
 ```java
-package fr.wikiproject.Obervable;
+package fr.wikiproject.Observable;
 
 public class Main {
     public static void main(String[] args) {
@@ -104,9 +102,11 @@ On a créé un objet sujet observable et un observateur qu'on a ajouté dans la 
 La valeur de l'observateur est directement mise à jour à l'initialisation et mise à jour à chaque modification de la valeur de l'objet sujet.
 On peut également supprimer l'observateur, sa valeur n'est donc plus mise à jour dans ce cas.
 
+> Note : les classes "java.util.Observable" et "java.util.Observer" sont dépréciées depuis Java 9. Nous les avons briefement reimplementées dans le meme package que les classes Subject et SubjectObserver, les sources sont disponible dans la partie git.
+
 ## 4. Sources
 
-Olivier L. (2020, 11 Décembre) _Le design pattern Observer avec Java_. olivierlemoigne.com
+Olivier L. (2020, 11 Décembre) _Le design pattern Observer avec Java_. olivierlemoigne.com.
 https://olivierlemoigne.com/posts/design-pattern-observer-java/
 
 Mathieu G. (2007, 8 Mai). _Design pattern Observateur en Java : positionnement via un GPS_. design-pattern.fr.
@@ -118,8 +118,8 @@ https://www.codingame.com/playgrounds/10426/design-pattern-observer/et-le-design
 Lorèloi. (2021, 16 Novembre). _Observateur (patron de conception)_. wikipedia.org. 
 https://fr.wikipedia.org/wiki/Observateur_(patron_de_conception)
 
-Yael. (2018, 12 Octobre). _Observateur_. wiki.labaixbidouille.com
+Yael. (2018, 12 Octobre). _Observateur_. wiki.labaixbidouille.com.
 http://wiki.labaixbidouille.com/index.php?title=Observateur&oldid=1708
 
-Pankaj. (2022, 3 Aout). _Observer Design Pattern in Java_. digitalocean.com
+Pankaj. (2022, 3 Aout). _Observer Design Pattern in Java_. digitalocean.com.
 https://www.digitalocean.com/community/tutorials/observer-design-pattern-in-java
