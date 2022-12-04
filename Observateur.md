@@ -1,20 +1,99 @@
-# Observateur
+# Observateurs
 
-## 1. Probleme a resoudre
+## 1. Definition
+
+Le design pattern observer consiste a deffinir des relations entre des objets de tel sorte que si un objet vient a etre modifié ou de maniere plus globale si l'objet change d'etat, tout ceux qui observent cet objet soit notifié de ce changemement et applique de leur coté un traitement. On appelle l'objet dont on est interéssé par l'etat le "Sujet" de l'observation et les objets qui observe les "Objservateurs"
+
+## 2. Probleme a resoudre
+
+Le probleme typique que ce design pattern resout est la gestions d'evenements, on l'utilise lorqu'il y a besoin traitenement d'une nouvelle données par d'autre objets lorsque qu'un objet central change de valeur 
+
+
+## 3. Implementation Java
+
+#### On commence par créer un objet observable :
+```java
+package observerJava;
+import java.util.Observable;
+
+public class Subject extends Observable {
+    
+    private int value; // value in the class we want to be observable
+    
+    public void changeValue(int newValue) { // when we edit the value, we also tell the observers that the value has changed
+        this.value = newValue;  // update the value
+        setChanged();           // the observers can know the value has changed
+        this.notifyObservers(); // notify the observers
+    }
+    
+}
+```
+
+Lorsque l'on change la valeur, les observauteurs peuvent le savoir, puis sont notifiées afin qu'ils fassent les opérations qu'ils veulent.
+
+---
+#### Un crée les observauteurs :
+```java
+package observerJava;
+import java.util.Observable;
+
+public class SubjectObserver implements Observer {
+    
+    private int value = 0;  // value stored in this class, will be copied from the observable
+    
+    @Override
+    public void update(Observable observable, Object data) {    // when we call the observer update
+        this.value = ((int) data);  // we update the value
+    }
+}
+```
+Lorsque l'on utilise la fonction `this.notifyObservers();`, on appelle implicitement la fonction `update()` ce qui permet de récupérer sa nouvelle valeur sans devoir vérifier toutes les secondes sa valeur.
+
+--- 
+#### Mise en pratique dans un programme Main :
+```java
+public class Main {
+    public static void main(String[] args) {
+
+        Subject subject = new Subject();    // we create an object observable
+        SubjectObserver observer = new SubjectObserver();   // we create an observer
+        subject.addObserver(observer);  // we add the observer to the observable object
+
+        System.out.println(subject); // print 0
+        System.out.println(observer); // print 0 too because when added as an observer it checks the value
+
+        subject.changeValue(7);
+
+        System.out.println(subject); // print 7
+        System.out.println(observer); // print 7
+
+        subject.removeObserver(observer); // remove the observer
+
+        subject.changeValue(1);
+
+        System.out.println(subject); // print 1
+        System.out.println(observer); // print 7 because when removed it from the observers
+    }
+}
+```
+
+On a créé un objet sujet observable et un observateur qu'on a ajouté dans la liste d'observateurs de l'objet sujet.
+La valeur de l'observateur est directement mise à jour à l'initialisation et mis à jour à chaque modification de la valeur de l'objet sujet.
+On peut également supprimer l'observateur, sa valeur n'est donc plus mise à jour.
 
 
 
-## 2. Definition
+## 4. Source
 
-
-
-## 3. Implementations
-
-## 4. Sources
+Auteur, Initiale. (année, jour mois). _Titre de la page_. Site Internet. URL
 
 https://refactoring.guru/fr/design-patterns/observer/java/example
+
+Mathieu G. (2007, 8 Mai). _Design pattern Observateur en Java : positionnement via un GPS_. design-pattern.fr.
 https://design-patterns.fr/observateur-en-java
+
 https://www.codingame.com/playgrounds/10426/design-pattern-observer/et-le-design-pattern-observer
 https://fr.wikipedia.org/wiki/Observateur_(patron_de_conception)
 https://olivierlemoigne.com/posts/design-pattern-observer-java/
 http://wiki.labaixbidouille.com/index.php?title=Observateur&oldid=1708
+https://www.digitalocean.com/community/tutorials/observer-design-pattern-in-java
