@@ -24,40 +24,40 @@ Reprenons l'exemple précédent avec un exemple d'implémentation en Java pour d
 Les interfaces des produits :
 
 ```java
-interface ProductA {
-    void methodA();
+public interface ProductA {
+    public void methodA();
 }
 
-interface ProductB {
-    void methodB();
+public interface ProductB {
+    public void methodB();
 }
 ```
 
 Leurs implémentations :
 
 ```java
-class ProductA1 implements ProductA {
+public class ProductA1 implements ProductA {
     @Override
     public void methodA() {
         System.out.println("ProductA1");
     }
 }
 
-class ProductA2 implements ProductA {
+public class ProductA2 implements ProductA {
     @Override
     public void methodA() {
         System.out.println("ProductA2");
     }
 }
 
-class ProductB1 implements ProductB {
+public class ProductB1 implements ProductB {
     @Override
     public void methodB() {
         System.out.println("ProductB1");
     }
 }
 
-class ProductB2 implements ProductB {
+public class ProductB2 implements ProductB {
     @Override
     public void methodB() {
         System.out.println("ProductB2");
@@ -68,14 +68,15 @@ class ProductB2 implements ProductB {
 Voici la fabrique abstraite des produits :
 
 ```java
-interface AbstractProductFactory {
-    ProductA createProductA();
-    ProductB createProductB();
+public interface AbstractProductFactory {
+    public ProductA createProductA();
+    public ProductB createProductB();
 }
 
 Et ses implémentations concrètes :
 
-class ProductFactoryImpl1 implements AbstractProductFactory {
+public class ProductFactoryImpl1 implements AbstractProductFactory {
+
     @Override
     public ProductA createProductA(){
         return new ProductA1();
@@ -87,7 +88,8 @@ class ProductFactoryImpl1 implements AbstractProductFactory {
     }
 }
 
-class ProductFactoryImpl2 implements AbstractProductFactory {
+public class ProductFactoryImpl2 implements AbstractProductFactory {
+
     @Override
     public ProductA createProductA(){
         return new ProductA2();
@@ -103,8 +105,9 @@ class ProductFactoryImpl2 implements AbstractProductFactory {
 La classe d'entrée de la fabrique abstraite :
 
 ```java
-class ProductFactory {
-    static AbstractProductFactory getFactory(String env) {
+public class ProductFactory {
+
+    public static AbstractProductFactory getFactory(String env) {
         if (env.equals("1")) {
             return new ProductFactoryImpl1();
         } else if (env.equals("2")) {
@@ -120,6 +123,7 @@ Testons ces classes grâce à un programme d'exemple :
 
 ```java
 public class Main {
+
     public static void main(String[] args) {
         AbstractProductFactory productFactory1 = ProductFactory.getFactory("1");
         ProductA firstAProduct = productFactory1.createProductA();
