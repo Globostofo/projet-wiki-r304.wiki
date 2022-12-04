@@ -2,11 +2,11 @@
 
 ## 1. Definition
 
-Le design pattern observer consiste a deffinir des relations entre des objets de tel sorte que si un objet vient a etre modifié ou de maniere plus globale si l'objet change d'etat, tout ceux qui observent cet objet soit notifié de ce changemement et applique de leur coté un traitement. On appelle l'objet dont on est interéssé par l'etat le "Sujet" de l'observation et les objets qui observe les "Observateurs". Le Design Pattern Observer, est définit pour la première fois dans le livre "Design Patterns: Elements of Reusable Object-Oriented Software" publié en 1994. Il a été inventé, avec tout les autre Design Pattern, par Erich Gamma, Richard Helm, Ralph Johnson et John Vlissides, avec l'aide de Grady Booch, l'un des développeur du langage UML.
+Le design pattern observer consiste à définir des relations entre des objets de tel sorte que si un objet vient à être modifié ou de manière plus globale si l'objet change d'état, tous ceux qui observent cet objet soit notifié de ce changement et applique de leur côté un traitement. On appelle l'objet dont on est intéressé par l'état le "Sujet" de l'observation et les objets qui observent les "Observateurs". Le Design Pattern Observer est défini pour la première fois dans le livre "Design Patterns: Elements of Reusable Object-Oriented Software" publié en 1994. Il a été inventé, avec tous les autres Design Pattern, par Erich Gamma, Richard Helm, Ralph Johnson et John Vlissides, avec l'aide de Grady Booch, l'un des développeurs du langage UML.
 
 ## 2. Probleme a resoudre
 
-Le probleme typique que ce design pattern resout est la gestions d'evenements, on l'utilise lorqu'il y a besoin traitenement d'une nouvelle données par d'autre objets lorsque qu'un objet central change de valeur 
+Le problème typique que ce design pattern resout est la gestion d'événements, on l'utilise lorsqu'il y a besoin traitement d'une nouvelle données par d'autre objets lorsqu'un objet central change de valeur.
 
 ![alttext](https://cdn.discordapp.com/attachments/1048905627994423328/1048911470764761208/Diagram_UML_Observer.png)
 
