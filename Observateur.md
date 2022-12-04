@@ -1,12 +1,12 @@
 ## 1. Définition
 
-Le design pattern observer consiste à définir des relations entre des objets de tel sorte que si un objet vient à être modifié ou de manière plus globale si l'objet change d'état, tous ceux qui observent cet objet soient notifiés de ce changement et appliquent de leur côté un traitement. On appelle l'objet dont on est intéressé par l'état le "Sujet" de l'observation, et les objets qui observent les "Observateurs".
+Le design pattern Observer consiste à définir des relations entre des objets de telle sorte que si un objet vient à être modifié ou de manière plus globale si l'objet change d'état, tous ceux qui observent cet objet soient notifiés de ce changement et appliquent de leur côté un traitement. On appelle l'objet ciblé le "Sujet" de l'observation et les objets qui observent les "Observateurs".
 
-Le Design Pattern Observer est défini pour la première fois dans le livre "Design Patterns: Elements of Reusable Object-Oriented Software", publié en 1994. Il a été inventé, avec tous les autres Design Pattern, par Erich Gamma, Richard Helm, Ralph Johnson et John Vlissides, avec l'aide de Grady Booch, l'un des développeurs du langage UML.
+Le design pattern Observer est défini pour la première fois dans le livre "Design Patterns: Elements of Reusable Object-Oriented Software", publié en 1994. Il a été inventé, avec tous les autres design patterns, par Erich Gamma, Richard Helm, Ralph Johnson et John Vlissides, avec l'aide de Grady Booch, l'un des développeurs du langage UML.
 
 ## 2. Problème à résoudre
 
-Le problème typique que ce design pattern résout est la gestion d'événement : on l'utilise lorsqu'il y a besoin d'un traitement d'une nouvelle donnée par d'autres objets, lorsqu'un objet central change de valeur. Il est recommandé de l'utiliser si un objet a un nombre important d'observateurs.
+Le problème typique résolu par ce design pattern est la gestion d'événements : on l'utilise lorsqu'on a besoin d'un traitement d'une nouvelle donnée par d'autres objets, lorsqu'un objet central change de valeur. Il est recommandé de l'utiliser si un objet a un nombre important d'observateurs.
 
 En Java, les implémentations respectent très souvent ce diagramme UML :
 
@@ -68,11 +68,11 @@ public class Subject extends Observable {
 }
 ```
 
-Lorsque l'on change la valeur, les observateurs peuvent le savoir, puis sont notifiées afin qu'ils fassent les opérations qu'ils veulent.
+Lorsque l'on change la valeur de l'attribut, les observateurs peuvent le savoir, puis sont notifiées afin qu'ils fassent les opérations nécéssaires.
 
 ---
 
-#### B. Créer les observauteurs
+#### B. Créer les observateurs
 
 ```java
 package fr.wikiproject.Observable;
@@ -94,7 +94,7 @@ public class SubjectObserver implements Observer {
 }
 ```
 
-Lorsque l'on utilise la fonction `this.notifyObservers();`, on appelle implicitement la fonction `update()`, ce qui permet de récupérer sa nouvelle valeur sans devoir vérifier toutes les secondes sa valeur.
+Lorsque l'on utilise la fonction `this.notifyObservers();`, on appelle implicitement la fonction `update()`. Cela permet de récupérer sa nouvelle valeur sans devoir vérifier sa valeur à chaque instant.
 
 ---
 
@@ -130,10 +130,10 @@ public class Main {
 ```
 
 On a créé un objet sujet observable et un observateur qu'on a ajouté dans la liste d'observateurs de l'objet sujet.
-La valeur de l'observateur est directement mise à jour à l'initialisation et mise à jour à chaque modification de la valeur de l'objet sujet.
+La valeur de l'observateur est directement mise à jour à l'initialisation et à chaque modification de la valeur de l'objet sujet.
 On peut également supprimer l'observateur, sa valeur n'est donc plus mise à jour dans ce cas.
 
-**Note :** les classes `java.util.Observable` et `java.util.Observer` sont dépréciées depuis Java 9. Nous les avons brièvement réimplémentées dans le même package que les classes Subject et SubjectObserver, les sources sont disponibles dans la partie code/le dépôt Git en lui-même.
+**Note :** les classes `java.util.Observable` et `java.util.Observer` sont dépréciées depuis Java 9. Nous les avons brièvement réimplémentées dans le même package que les classes Subject et SubjectObserver, les sources sont disponibles dans la partie code du dépôt Git en lui-même.
 
 ## 4. Sources
 
