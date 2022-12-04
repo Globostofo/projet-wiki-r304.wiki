@@ -1,2 +1,2 @@
-| Capelier Marla | Clement Romain | Laurent Nicolas | Rubini Thomas | Simaila Djalim | V. Audric |
+| Capelier Marla | Clément Romain | Laurent Nicolas | Rubini Thomas | Simaila Djalim | V. Audric |
 |-|-|-|-|-|-|
