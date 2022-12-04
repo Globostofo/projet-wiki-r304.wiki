@@ -14,8 +14,7 @@ Le problème typique que ce design pattern resout est la gestion d'événements,
 
 #### A. Créer un objet observable
 ```java
-package observerJava;
-import java.util.Observable;
+package fr.wikiproject.Obervable;
 
 public class Subject extends Observable {
     
@@ -24,7 +23,12 @@ public class Subject extends Observable {
     public void changeValue(int newValue) { // when we edit the value, we also tell the observers that the value has changed
         this.value = newValue;  // update the value
         setChanged();           // the observers can know the value has changed
-        this.notifyObservers(); // notify the observers
+        this.notifyObservers(this.value); // notify the observers
+    }
+
+    @Override
+    public String toString() {
+        return "" + value;
     }
     
 }
@@ -35,13 +39,18 @@ Lorsque l'on change la valeur, les observauteurs peuvent le savoir, puis sont no
 ---
 #### B. Créer les observauteurs
 ```java
-package observerJava;
-import java.util.Observable;
+package fr.wikiproject.Obervable;
+
 
 public class SubjectObserver implements Observer {
     
     private int value = 0;  // value stored in this class, will be copied from the observable
     
+    @Override
+    public String toString() {
+        return "" + value;
+    }
+
     @Override
     public void update(Observable observable, Object data) {    // when we call the observer update
         this.value = ((int) data);  // we update the value
@@ -53,6 +62,8 @@ Lorsque l'on utilise la fonction `this.notifyObservers();`, on appelle implicite
 --- 
 #### C. Mise en pratique dans un programme Main
 ```java
+package fr.wikiproject.Obervable;
+
 public class Main {
     public static void main(String[] args) {
 
@@ -76,6 +87,7 @@ public class Main {
         System.out.println(observer); // print 7 because when removed it from the observers
     }
 }
+
 ```
 
 On a créé un objet sujet observable et un observateur qu'on a ajouté dans la liste d'observateurs de l'objet sujet.
