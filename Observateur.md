@@ -10,7 +10,38 @@ Le problème typique que ce design pattern résout est la gestion d'événement 
 
 En Java, les implémentations respectent très souvent ce diagramme UML :
 
-![alttext](https://cdn.discordapp.com/attachments/1048905627994423328/1048911470764761208/Diagram_UML_Observer.png)
+```mermaid
+classDiagram
+    class Observable{    
+        -boolean changed
+        -List~Observer~ observers 
+        +addObserver(Observer observer)
+        +setChanged()
+        +hasChanged() boolean
+        +clearChanged()
+        +countObservers() int
+        +deleteObservers()
+        +remove-bserver(Observer observer)
+        +notifyObservers(Object arg)
+    }
+    class Observer{
+        update(Observable observable, Object data)
+    }
+
+    class Subject{
+        -int value;
+        +changeValue(int newValue)
+        +toString() :string
+    }
+    class SubjectObserver{
+        -int value;
+        +update(Observable observable, Object data)
+        +toString() :string
+    }
+    Observable <|-- Subject
+    Observable *-- Observer
+    Observer <|-- SubjectObserver
+```
 
 ## 3. Exemple d'implémentation en Java
 
