@@ -37,31 +37,31 @@ Leurs implémentations :
 
 ```java
 class ProductA1 implements ProductA {
-	@Override
-	public void methodA() {
-		System.out.println("ProductA1");
-	}
+    @Override
+    public void methodA() {
+        System.out.println("ProductA1");
+    }
 }
 
 class ProductA2 implements ProductA {
-	@Override
-	public void methodA() {
-		System.out.println("ProductA2");
-	}
+    @Override
+    public void methodA() {
+        System.out.println("ProductA2");
+    }
 }
 
 class ProductB1 implements ProductB {
-	@Override
-	public void methodB() {
-		System.out.println("ProductB1");
-	}
+    @Override
+    public void methodB() {
+        System.out.println("ProductB1");
+    }
 }
 
 class ProductB2 implements ProductB {
-	@Override
-	public void methodB() {
-		System.out.println("ProductB2");
-	}
+    @Override
+    public void methodB() {
+        System.out.println("ProductB2");
+    }
 }
 ```
 
@@ -69,34 +69,34 @@ Voici la fabrique abstraite des produits :
 
 ```java
 interface AbstractProductFactory {
-	ProductA createProductA();
-	ProductB createProductB();
+    ProductA createProductA();
+    ProductB createProductB();
 }
 
 Et ses implémentations concrètes :
 
 class ProductFactoryImpl1 implements AbstractProductFactory {
-   @Override
-	public ProductA createProductA(){
-		return new ProductA1();
-	}
+    @Override
+    public ProductA createProductA(){
+        return new ProductA1();
+    }
 
     @Override
-	public ProductB createProductB(){
-		return new ProductB1();
-	}
+    public ProductB createProductB(){
+        return new ProductB1();
+    }
 }
 
 class ProductFactoryImpl2 implements AbstractProductFactory {
     @Override
-	public ProductA createProductA(){
-		return new ProductA2();
-	}
+    public ProductA createProductA(){
+        return new ProductA2();
+    }
 
     @Override
-	public ProductB createProductB(){
-		return new ProductB2();
-	}
+    public ProductB createProductB(){
+        return new ProductB2();
+    }
 }
 ```
 
@@ -104,15 +104,15 @@ La classe d'entrée de la fabrique abstraite :
 
 ```java
 class ProductFactory {
-	static AbstractProductFactory getFactory(String env) {
-		if (env.equals("1")) {
+    static AbstractProductFactory getFactory(String env) {
+        if (env.equals("1")) {
             return new ProductFactoryImpl1();
         } else if (env.equals("2")) {
             return new ProductFactoryImpl2();
         } else {
             throw new IllegalArgumentException("Invalid env: " + env);
         }
-	}
+    }
 }
 ```
 
@@ -120,15 +120,15 @@ Testons ces classes grâce à un programme d'exemple :
 
 ```java
 public class Main {
-	public static void main(String[] args) {
-		AbstractProductFactory productFactory1 = ProductFactory.getFactory("1");
-		ProductA firstAProduct = productFactory1.createProductA();
-		firstAProduct.methodA();
+    public static void main(String[] args) {
+        AbstractProductFactory productFactory1 = ProductFactory.getFactory("1");
+        ProductA firstAProduct = productFactory1.createProductA();
+        firstAProduct.methodA();
 
-		AbstractProductFactory productFactory2 = ProductFactory.getFactory("2");
-		ProductA secondAProduct = productFactory2.createProductA();
-		secondAProduct.methodA();
-	}
+        AbstractProductFactory productFactory2 = ProductFactory.getFactory("2");
+        ProductA secondAProduct = productFactory2.createProductA();
+        secondAProduct.methodA();
+    }
 }
 ```
 
