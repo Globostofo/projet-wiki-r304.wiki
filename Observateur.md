@@ -11,7 +11,7 @@ Le probleme typique que ce design pattern resout est la gestions d'evenements, o
 
 ## 3. Implementation Java
 
-#### On commence par créer un objet observable :
+#### A. Créer un objet observable
 ```java
 package observerJava;
 import java.util.Observable;
@@ -32,7 +32,7 @@ public class Subject extends Observable {
 Lorsque l'on change la valeur, les observauteurs peuvent le savoir, puis sont notifiées afin qu'ils fassent les opérations qu'ils veulent.
 
 ---
-#### Un crée les observauteurs :
+#### B. Créer les observauteurs
 ```java
 package observerJava;
 import java.util.Observable;
@@ -50,7 +50,7 @@ public class SubjectObserver implements Observer {
 Lorsque l'on utilise la fonction `this.notifyObservers();`, on appelle implicitement la fonction `update()` ce qui permet de récupérer sa nouvelle valeur sans devoir vérifier toutes les secondes sa valeur.
 
 --- 
-#### Mise en pratique dans un programme Main :
+#### C. Mise en pratique dans un programme Main
 ```java
 public class Main {
     public static void main(String[] args) {
