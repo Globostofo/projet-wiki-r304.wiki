@@ -72,9 +72,11 @@ public interface AbstractProductFactory {
     public ProductA createProductA();
     public ProductB createProductB();
 }
+```
 
 Et ses implémentations concrètes :
 
+```java
 public class ProductFactoryImpl1 implements AbstractProductFactory {
 
     @Override
