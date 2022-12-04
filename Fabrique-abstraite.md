@@ -138,6 +138,57 @@ ProductA1
 ProductA2
 ```
 
+Diagramme de classe représentant ce code
+```mermaid
+classDiagram
+    class AbstractProductFactory{
+        createProductA() ProductA
+        createProductB() ProductB
+    }
+    class ProductA{
+        methodA()
+    }
+    class ProductA1{
+        methodA()
+    }
+    class ProductA2{
+        methodA()
+    }
+    class ProductB{
+        methodB()
+    }
+    class ProductB1{
+        methodA()
+    }
+    class ProductB2{
+        methodA()
+    }
+    class ProductFactory{
+        getFactory(String env)$ AbstractProductFactory
+    }
+
+    class ProductFactoryImpl1{
+        createProductA() ProductA
+        createProductB() ProductB
+    }
+     
+    class ProductFactoryImpl2{
+        createProductA() ProductA
+        createProductB() ProductB
+    }
+    
+    AbstractProductFactory <|-- ProductFactoryImpl1 
+    ProductB <|-- ProductB1
+    ProductB <|-- ProductB2
+    ProductA <|-- ProductA1
+    ProductA <|-- ProductA2
+    AbstractProductFactory <|-- ProductFactoryImpl2
+    ProductFactoryImpl1 ..|> ProductA1 :fabrique
+    ProductFactoryImpl1 ..|> ProductB1 :fabrique
+    ProductFactoryImpl2 ..|> ProductA2 :fabrique
+    ProductFactoryImpl2 ..|> ProductB2 :fabrique
+```
+
 ## 4. Sources
 
 PetitGrigri (2021, 23 Décembre) _Fabrique abstraite_. Wikipedia.org. https://fr.wikipedia.org/wiki/Fabrique_abstraite
