@@ -48,8 +48,6 @@ classDiagram
 #### A. Créer un objet observable
 
 ```java
-package fr.wikiproject.Obervable;
-
 public class Subject extends Observable {
     
     private int value; // value in the class we want to be observable
@@ -75,9 +73,6 @@ Lorsque l'on change la valeur de l'attribut, les observateurs peuvent le savoir,
 #### B. Créer les observateurs
 
 ```java
-package fr.wikiproject.Observable;
-
-
 public class SubjectObserver implements Observer {
     
     private int value = 0;  // value stored in this class, will be copied from the observable
@@ -101,8 +96,6 @@ Lorsque l'on utilise la fonction `this.notifyObservers();`, on appelle implicite
 #### C. Mise en pratique dans un programme `Main`
 
 ```java
-package fr.wikiproject.Observable;
-
 public class Main {
     public static void main(String[] args) {
 
