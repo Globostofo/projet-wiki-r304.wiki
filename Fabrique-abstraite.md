@@ -140,6 +140,6 @@ ProductA2
 
 ## 4. Sources
 
-PetitGrigri. (2021 ,23 Decembre) _Fabrique abstraite_. Wikipedia.org. https://fr.wikipedia.org/wiki/Fabrique_abstraite
+PetitGrigri (2021, 23 Décembre) _Fabrique abstraite_. Wikipedia.org. https://fr.wikipedia.org/wiki/Fabrique_abstraite
 
 Alexander S. _Fabrique abstraite/Abstract Factory_. refactoring.guru. https://refactoring.guru/fr/design-patterns/abstract-factory
