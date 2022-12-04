@@ -62,7 +62,6 @@ public class Subject extends Observable {
     public String toString() {
         return value;
     }
-    
 }
 ```
 
@@ -97,6 +96,7 @@ Lorsque l'on utilise la fonction `this.notifyObservers();`, on appelle implicite
 
 ```java
 public class Main {
+
     public static void main(String[] args) {
 
         Subject subject = new Subject();    // we create an object observable
