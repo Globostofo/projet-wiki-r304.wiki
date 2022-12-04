@@ -2,11 +2,14 @@
 
 ## 1. Définition
 
-Le design pattern "abstract factory", ou bien "fabrique abstraite" en français, consiste a regrouper plusieurs fabriques dont les spécifications sont similaires mais dont les implémentations peuvent différer. Le but étant que l'utilisateur final puisse utiliser les objets crées par les fabriques via leurs interfaces et non via leur implémentations concrètes.
+Le design pattern "abstract factory", ou bien "fabrique abstraite" en français, consiste à regrouper plusieurs fabriques dont les spécifications sont similaires mais dont les implémentations peuvent différer.
+
+Le but est que l'utilisateur final puisse utiliser les objets (via leurs interfaces) créés par les fabriques (via leurs interfaces également) et non via leur implémentations concrète.
 
 ## 2. Problème à résoudre
 
 Illustrons le problème que résout la fabrique abstraite par l'exemple suivant :
+
 Nous disposons d'une application cross-plateformes avec plusieurs composants (un composant commun, un composant pour une plateforme et d'autres composants pour d'autres plateformes).
 
 Dans le composant commun, nous avons besoin de créer des objets complexes de types communs qui nécessitent le recours à une fabrique.
