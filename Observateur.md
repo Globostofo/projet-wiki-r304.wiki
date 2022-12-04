@@ -1,18 +1,23 @@
 # Observateurs
 
-## 1. Definition
+## 1. Définition
 
-Le design pattern observer consiste à définir des relations entre des objets de tel sorte que si un objet vient à être modifié ou de manière plus globale si l'objet change d'état, tous ceux qui observent cet objet soit notifié de ce changement et applique de leur côté un traitement. On appelle l'objet dont on est intéressé par l'état le "Sujet" de l'observation et les objets qui observent les "Observateurs". Le Design Pattern Observer est défini pour la première fois dans le livre "Design Patterns: Elements of Reusable Object-Oriented Software" publié en 1994. Il a été inventé, avec tous les autres Design Pattern, par Erich Gamma, Richard Helm, Ralph Johnson et John Vlissides, avec l'aide de Grady Booch, l'un des développeurs du langage UML.
+Le design pattern observer consiste à définir des relations entre des objets de tel sorte que si un objet vient à être modifié ou de manière plus globale si l'objet change d'état, tous ceux qui observent cet objet soient notifiés de ce changement et appliquent de leur côté un traitement. On appelle l'objet dont on est intéressé par l'état le "Sujet" de l'observation, et les objets qui observent les "Observateurs".
 
-## 2. Probleme a resoudre
+Le Design Pattern Observer est défini pour la première fois dans le livre "Design Patterns: Elements of Reusable Object-Oriented Software", publié en 1994. Il a été inventé, avec tous les autres Design Pattern, par Erich Gamma, Richard Helm, Ralph Johnson et John Vlissides, avec l'aide de Grady Booch, l'un des développeurs du langage UML.
 
-Le problème typique que ce design pattern resout est la gestion d'événements, on l'utilise lorsqu'il y a besoin traitement d'une nouvelle données par d'autre objets lorsqu'un objet central change de valeur. Il est recommandé de l'utiliser si un objet a un nombre important d'observateur. En java les implémentations respectent très souvent ce diagramme UML :
+## 2. Problème à résoudre
+
+Le problème typique que ce design pattern résout est la gestion d'événement : on l'utilise lorsqu'il y a besoin d'un traitement d'une nouvelle donnée par d'autres objets, lorsqu'un objet central change de valeur. Il est recommandé de l'utiliser si un objet a un nombre important d'observateurs.
+
+En Java, les implémentations respectent très souvent ce diagramme UML :
 
 ![alttext](https://cdn.discordapp.com/attachments/1048905627994423328/1048911470764761208/Diagram_UML_Observer.png)
 
-## 3.  Exemple d'implementation Java
+## 3. Exemple d'implémentation en Java
 
 #### A. Créer un objet observable
+
 ```java
 package fr.wikiproject.Obervable;
 
@@ -28,16 +33,18 @@ public class Subject extends Observable {
 
     @Override
     public String toString() {
-        return "" + value;
+        return value;
     }
     
 }
 ```
 
-Lorsque l'on change la valeur, les observauteurs peuvent le savoir, puis sont notifiées afin qu'ils fassent les opérations qu'ils veulent.
+Lorsque l'on change la valeur, les observateurs peuvent le savoir, puis sont notifiées afin qu'ils fassent les opérations qu'ils veulent.
 
 ---
+
 #### B. Créer les observauteurs
+
 ```java
 package fr.wikiproject.Obervable;
 
@@ -48,7 +55,7 @@ public class SubjectObserver implements Observer {
     
     @Override
     public String toString() {
-        return "" + value;
+        return value;
     }
 
     @Override
@@ -57,10 +64,13 @@ public class SubjectObserver implements Observer {
     }
 }
 ```
-Lorsque l'on utilise la fonction `this.notifyObservers();`, on appelle implicitement la fonction `update()` ce qui permet de récupérer sa nouvelle valeur sans devoir vérifier toutes les secondes sa valeur.
 
---- 
-#### C. Mise en pratique dans un programme Main
+Lorsque l'on utilise la fonction `this.notifyObservers();`, on appelle implicitement la fonction `update()`, ce qui permet de récupérer sa nouvelle valeur sans devoir vérifier toutes les secondes sa valeur.
+
+---
+
+#### C. Mise en pratique dans un programme `Main`
+
 ```java
 package fr.wikiproject.Obervable;
 
@@ -91,14 +101,12 @@ public class Main {
 ```
 
 On a créé un objet sujet observable et un observateur qu'on a ajouté dans la liste d'observateurs de l'objet sujet.
-La valeur de l'observateur est directement mise à jour à l'initialisation et mis à jour à chaque modification de la valeur de l'objet sujet.
-On peut également supprimer l'observateur, sa valeur n'est donc plus mise à jour.
+La valeur de l'observateur est directement mise à jour à l'initialisation et mise à jour à chaque modification de la valeur de l'objet sujet.
+On peut également supprimer l'observateur, sa valeur n'est donc plus mise à jour dans ce cas.
 
+## 4. Sources
 
-
-## 4. Source
-
-Olivier L. (2020, 11 Decemebre) _Le design pattern Observer avec Java_. olivierlemoigne.com
+Olivier L. (2020, 11 Décembre) _Le design pattern Observer avec Java_. olivierlemoigne.com
 https://olivierlemoigne.com/posts/design-pattern-observer-java/
 
 Mathieu G. (2007, 8 Mai). _Design pattern Observateur en Java : positionnement via un GPS_. design-pattern.fr.
