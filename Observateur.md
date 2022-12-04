@@ -85,15 +85,20 @@ On peut également supprimer l'observateur, sa valeur n'est donc plus mise à jo
 
 ## 4. Source
 
-Auteur, Initiale. (année, jour mois). _Titre de la page_. Site Internet. URL
-
-https://refactoring.guru/fr/design-patterns/observer/java/example
+Olivier L. (2020, 11 Decemebre) _Le design pattern Observer avec Java_. olivierlemoigne.com
+https://olivierlemoigne.com/posts/design-pattern-observer-java/
 
 Mathieu G. (2007, 8 Mai). _Design pattern Observateur en Java : positionnement via un GPS_. design-pattern.fr.
 https://design-patterns.fr/observateur-en-java
 
+Azalius. _Et le design pattern Observer ? - Design Pattern Observer_. coding-game.com.
 https://www.codingame.com/playgrounds/10426/design-pattern-observer/et-le-design-pattern-observer
+
+Lorèloi. (2021, 16 Novembre). _Observateur (patron de conception)_. wikipedia.org. 
 https://fr.wikipedia.org/wiki/Observateur_(patron_de_conception)
-https://olivierlemoigne.com/posts/design-pattern-observer-java/
+
+Yael. (2018, 12 Octobre). _Observateur_. wiki.labaixbidouille.com
 http://wiki.labaixbidouille.com/index.php?title=Observateur&oldid=1708
+
+Pankaj. (2022, 3 Aout). _Observer Design Pattern in Java_. digitalocean.com
 https://www.digitalocean.com/community/tutorials/observer-design-pattern-in-java
