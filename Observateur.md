@@ -152,5 +152,5 @@ https://fr.wikipedia.org/wiki/Observateur_(patron_de_conception)
 Yael. (2018, 12 Octobre). _Observateur_. wiki.labaixbidouille.com.
 http://wiki.labaixbidouille.com/index.php?title=Observateur&oldid=1708
 
-Pankaj. (2022, 3 Aout). _Observer Design Pattern in Java_. digitalocean.com.
+Pankaj. (2022, 3 Août). _Observer Design Pattern in Java_. digitalocean.com.
 https://www.digitalocean.com/community/tutorials/observer-design-pattern-in-java
