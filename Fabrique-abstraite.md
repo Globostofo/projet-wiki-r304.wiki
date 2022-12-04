@@ -140,5 +140,6 @@ ProductA2
 
 ## 4. Sources
 
-Fabrique abstraite - Wikipedia - 2021 : https://fr.wikipedia.org/wiki/Fabrique_abstraite  
-Fabrique abstraite - Regactoring Guru : https://refactoring.guru/fr/design-patterns/abstract-factory
+PetitGrigri. (2021 ,23 Decembre) _Fabrique abstraite_. Wikipedia.org. https://fr.wikipedia.org/wiki/Fabrique_abstraite
+
+Alexander S. _Fabrique abstraite/Abstract Factory_. refactoring.guru. https://refactoring.guru/fr/design-patterns/abstract-factory
