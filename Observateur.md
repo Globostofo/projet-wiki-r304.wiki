@@ -6,8 +6,7 @@ Le design pattern observer consiste à définir des relations entre des objets d
 
 ## 2. Probleme a resoudre
 
-Le problème typique que ce design pattern resout est la gestion d'événements, on l'utilise lorsqu'il y a besoin traitement d'une nouvelle données par d'autre objets lorsqu'un objet central change de valeur.
-
+Le problème typique que ce design pattern resout est la gestion d'événements, on l'utilise lorsqu'il y a besoin traitement d'une nouvelle données par d'autre objets lorsqu'un objet central change de valeur. Il est recommandé de l'utiliser si un objet a un nombre important d'observateur. En java les implémentations respectent très souvent ce diagramme UML :
 ![alttext](https://cdn.discordapp.com/attachments/1048905627994423328/1048911470764761208/Diagram_UML_Observer.png)
 
 ## 3.  Exemple d'implementation Java
