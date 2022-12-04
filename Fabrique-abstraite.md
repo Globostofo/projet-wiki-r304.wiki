@@ -3,13 +3,13 @@
 
 Le design pattern "abstract factory", ou bien "fabrique abstraite" en français, consiste à regrouper plusieurs fabriques dont les spécifications sont similaires mais dont les implémentations peuvent différer.
 
-Le but est que l'utilisateur final puisse utiliser les objets (via leurs interfaces) créés par les fabriques (via leurs interfaces également) et non via leur implémentations concrète.
+Le but est que l'utilisateur final puisse utiliser les objets (via leur interface) créés par les fabriques (via leur interface également) et non via leurs implémentations concrètes.
 
 ## 2. Problème à résoudre
 
-Illustrons le problème que résout la fabrique abstraite par l'exemple suivant :
+Illustrons le problème résolu par l'utilisation d'une fabrique abstraite par l'exemple suivant :
 
-Nous disposons d'une application cross-plateformes avec plusieurs composants (un composant commun, un composant pour une plateforme et d'autres composants pour d'autres plateformes).
+Nous disposons d'une application cross-plateform avec plusieurs composants (un composant commun, un composant pour une plateforme et d'autres composants pour d'autres plateformes).
 
 Dans le composant commun, nous avons besoin de créer des objets complexes de types communs qui nécessitent le recours à une fabrique.
 Cependant, l'implémentation de ces objets complexes varie en fonction de la plateforme.
@@ -73,10 +73,10 @@ interface AbstractProductFactory {
 	ProductB createProductB();
 }
 
-Et leurs implémentations concrètes :
+Et ses implémentations concrètes :
 
 class ProductFactoryImpl1 implements AbstractProductFactory {
-    @Override
+   @Override
 	public ProductA createProductA(){
 		return new ProductA1();
 	}
@@ -100,7 +100,7 @@ class ProductFactoryImpl2 implements AbstractProductFactory {
 }
 ```
 
-La classe d'entrée à la fabrique abstraite :
+La classe d'entrée de la fabrique abstraite :
 
 ```java
 class ProductFactory {
@@ -139,7 +139,7 @@ ProductA1
 ProductA2
 ```
 
-Diagramme de classe représentant ce code
+Diagramme de classes représentant ce code
 ```mermaid
 classDiagram
     class AbstractProductFactory{
