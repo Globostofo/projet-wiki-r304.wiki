@@ -6,7 +6,7 @@ Illustrons le problème que résout la fabrique abstraite par l'exemple suivant 
 
 Nous disposons d'une application cross-plateformes avec plusieurs composants (un composant commun, un composant pour une plateforme et d'autres composants pour d'autres plateformes).
 
-Dans le composant commun, nous avons besoin de créer des objets complexes d'un type commun qui nécessitent le recours à une fabrique.
+Dans le composant commun, nous avons besoin de créer des objets complexes de types communs qui nécessitent le recours à une fabrique.
 
 Cependant, l'implémentation de ces objets complexes varie en fonction de la plateforme.
 
@@ -18,9 +18,23 @@ Comment faire pour n'avoir qu'un seul type générique commun qui puisse être g
 
 ## 3. Implémentations
 
-Les différents produits :
-```java
+Reprenons l'exemple précédent avec un exemple d'implémentation en Java pour des produits :
 
+Les interfaces des produits :
+
+```java
+interface ProductA {
+    void methodA();
+}
+
+interface ProductB {
+    void methodB();
+}
+```
+
+Leurs implémentations :
+
+```java
 class ProductA1 implements ProductA {
 	@Override
 	public void methodA() {
@@ -28,52 +42,57 @@ class ProductA1 implements ProductA {
 	}
 }
 
-
 class ProductA2 implements ProductA {
 	@Override
 	public void methodA() {
-		System.out.println("ProductA1");
+		System.out.println("ProductA2");
 	}
 }
-
 
 class ProductB1 implements ProductB {
 	@Override
 	public void methodB() {
-		System.out.println("ProductA1");
+		System.out.println("ProductB1");
 	}
 }
-
 
 class ProductB2 implements ProductB {
 	@Override
 	public void methodB() {
-		System.out.println("ProductA1");
+		System.out.println("ProductB2");
 	}
 }
 ```
 
-Les deux fabriques :
+Voici la fabrique abstraite des produits :
+
 ```java
 interface AbstractProductFactory {
 	ProductA createProductA();
 	ProductB createProductB();
 }
 
+Et leurs implémentations concrètes :
 
 class ProductFactoryImpl1 implements AbstractProductFactory {
+    @Override
 	public ProductA createProductA(){
 		return new ProductA1();
 	}
+
+    @Override
 	public ProductB createProductB(){
 		return new ProductB1();
 	}
 }
 
 class ProductFactoryImpl2 implements AbstractProductFactory {
+    @Override
 	public ProductA createProductA(){
 		return new ProductA2();
 	}
+
+    @Override
 	public ProductB createProductB(){
 		return new ProductB2();
 	}
@@ -81,31 +100,43 @@ class ProductFactoryImpl2 implements AbstractProductFactory {
 ```
 
 La classe d'entrée à la fabrique abstraite :
+
 ```java
 class ProductFactory {
 	static AbstractProductFactory getFactory(String env) {
-		if (env.equals("1")) return new ProductFactoryImpl1();
-		else if (env.equals("2")) return new ProductFactoryImpl2();
-		else throw new IllegalArgumentException("Invalid env: " + env);
+		if (env.equals("1")) {
+            return new ProductFactoryImpl1();
+        } else if (env.equals("2")) {
+            return new ProductFactoryImpl2();
+        } else {
+            throw new IllegalArgumentException("Invalid env: " + env);
+        }
 	}
 }
 ```
 
-Programme d'exemple :
+Testons ces classes grâce à un programme d'exemple :
+
 ```java
 public class Main {
 	public static void main(String[] args) {
 		AbstractProductFactory productFactory1 = ProductFactory.getFactory("1");
-		ProductA productA1 = productFactory1.createProductA();
-		productA1.methodA();
+		ProductA firstAProduct = productFactory1.createProductA();
+		firstAProduct.methodA();
 
 		AbstractProductFactory productFactory2 = ProductFactory.getFactory("2");
-		ProductA productA2 = productFactory2.createProductA();
-		productA2.methodA();
+		ProductA secondAProduct = productFactory2.createProductA();
+		secondAProduct.methodA();
 	}
 }
 ```
 
+Ce programme affiche en sortie standard le texte suivant :
+
+```
+ProductA1
+ProductA2
+```
 
 ## 4. Sources
 
