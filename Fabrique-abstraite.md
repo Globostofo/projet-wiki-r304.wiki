@@ -1,4 +1,3 @@
-# Fabrique abstraite
 
 ## 1. Définition
 
